@@ -11,3 +11,27 @@ app = ApplicationBuilder().token("YOUR TOKEN HERE").build()
 app.add_handler(CommandHandler("hello", hello))
 
 app.run_polling()
+
+
+
+import telebot
+import os
+
+# احصل على التوكن من متغيرات البيئة (Secrets)
+API_TOKEN = os.environ.get('8209198959:AAEiHurYy7BB55pUQ6bdXuiytne0KVdTJpE')
+
+# أنشئ كائن البوت
+bot = telebot.TeleBot(API_TOKEN)
+
+# دالة للتعامل مع الأمر /start
+@bot.message_handler(commands=['start'])
+def send_welcome(message):
+    bot.reply_to(message, "أهلاً بك! أنا بوت تجريبي.")
+
+# دالة للرد على أي رسالة نصية أخرى
+@bot.message_handler(func=lambda message: True)
+def echo_all(message):
+    bot.reply_to(message, message.text)
+
+# ابدأ تشغيل البوت
+bot.polling(none_stop=True)
